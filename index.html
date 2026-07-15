@@ -289,10 +289,14 @@
   }
   .eco-list li:hover{background:var(--tint);}
   .eco-badge{
-    min-width:40px; height:40px; border-radius:10px; background:var(--sky);
-    color:var(--white); font-family:'Poppins'; font-weight:800; font-size:14px;
+    min-width:40px; width:40px; height:40px; border-radius:10px;
+    background:var(--white);
+    border:1px solid rgba(13,41,123,0.12);
     display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    padding:6px;
+    box-shadow:0 4px 10px -6px rgba(13,41,123,0.3);
   }
+  .eco-badge img{width:100%; height:100%; object-fit:contain;}
   .eco-list h4{font-size:15.5px; color:var(--navy); margin-bottom:4px;}
   .eco-list p{font-size:13.8px; color:var(--muted); line-height:1.55;}
 
@@ -550,20 +554,22 @@
         <h2 style="color:var(--navy); font-size:clamp(24px,3vw,32px); margin-bottom:20px;">Terkoordinasi lintas sektor, dari kebijakan hingga tindak lanjut.</h2>
         <ul class="eco-list">
           <li>
-            <div class="eco-badge">BNN</div>
+            <div class="eco-badge"><img src="assets/logo-bnn.png" alt="Logo BNN"></div>
             <div><h4>Badan Narkotika Nasional</h4><p>Berperan sebagai pembuat kebijakan dan koordinator implementasi secara nasional.</p></div>
           </li>
           <li>
-            <div class="eco-badge">KM</div>
-            <div><h4>Kemendikdasmen & Kemendiktisaintek</h4><p>Menjadi fasilitator implementasi SiMata di institusi pendidikan.</p></div>
-          </li>
-          <li>
-            <div class="eco-badge">ID</div>
+            <div class="eco-badge">
+              <svg viewBox="0 0 48 48" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 6L4 15L24 24L44 15L24 6Z" stroke="#0d297b" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M12 20V32C12 32 16 37 24 37C32 37 36 32 36 32V20" stroke="#0d297b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M44 15V27" stroke="#0d297b" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
             <div><h4>Institusi Pendidikan</h4><p>Penyelenggara pemeriksaan dini bagi pelajar dan mahasiswa sebagai pengguna akhir.</p></div>
           </li>
           <li>
-            <div class="eco-badge">KK</div>
-            <div><h4>Kementerian Kesehatan</h4><p>Melakukan verifikasi medis dan integrasi data hasil pemeriksaan.</p></div>
+            <div class="eco-badge"><img src="assets/logo-kemendikbud.png" alt="Logo Kementerian Pendidikan dan Kebudayaan"></div>
+            <div><h4>Kementerian Pendidikan dan Kebudayaan</h4><p>Menjadi fasilitator implementasi SiMata di institusi pendidikan.</p></div>
           </li>
         </ul>
       </div>
