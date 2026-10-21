@@ -231,9 +231,9 @@
     padding:8px 12px; border-radius:999px; font-size:13px; font-weight:700;
     letter-spacing:0.01em;
   }
-  .status-positive{color:#991b1b; background:#fee2e2;}
-  .status-negative{color:#14532d; background:#dcfce7;}
-  .status-warning{color:#78350f; background:#fef3c7;}
+  .status-attention{color:#991b1b; background:#fee2e2;}
+  .status-safe{color:#14532d; background:#dcfce7;}
+  .status-repeat{color:#4b5563; background:#e5e7eb;}
   .btn-detail{
     background:rgba(13,41,123,0.08); color:var(--navy); padding:10px 16px;
     border:none; border-radius:999px; cursor:pointer; transition:background .2s;
@@ -508,7 +508,7 @@
         <div class="step-card">
           <div class="step-num"><span class="dot">04</span>Output</div>
           <h3>Hasil di layar</h3>
-          <p>Sistem menampilkan tiga kategori hasil: aman, perlu perhatian, atau perlu pemeriksaan lanjutan.</p>
+          <p>Sistem menampilkan tiga kategori hasil: aman, perlu perhatian, atau perlu diulang.</p>
         </div>
       </div>
     </div>
@@ -656,21 +656,21 @@
                 <td>01</td>
                 <td>KP-2026-001</td>
                 <td>Aldi Santoso</td>
-                <td><span class="status-badge status-positive">Positif</span></td>
+                <td><span class="status-badge status-attention">Perlu Perhatian</span></td>
                 <td><button class="btn-detail" type="button">Detail</button></td>
               </tr>
               <tr data-id="2">
                 <td>02</td>
                 <td>KP-2026-002</td>
                 <td>Dwina Sarah Diva</td>
-                <td><span class="status-badge status-warning">Hasil Belum Valid</span></td>
+                <td><span class="status-badge status-repeat">Perlu Diulang</span></td>
                 <td><button class="btn-detail" type="button">Detail</button></td>
               </tr>
               <tr data-id="3">
                 <td>03</td>
                 <td>KP-2026-003</td>
                 <td>Najwa Alya</td>
-                <td><span class="status-badge status-negative">Negatif</span></td>
+                <td><span class="status-badge status-safe">Aman</span></td>
                 <td><button class="btn-detail" type="button">Detail</button></td>
               </tr>
             </tbody>
@@ -740,7 +740,7 @@
       id: '1',
       title: 'Aldi Santoso',
       code: '	KP-2026-0011',
-      status: 'Positif',
+      status: 'Perlu Perhatian',
       summary: 'Hasil skrining menunjukkan pola respons pupil yang memerlukan rekomendasi lanjutan dari tim profesional.',
       details: 'Rekomendasi ditujukan untuk pemeriksaan kesehatan dan pendampingan lebih lanjut di lingkungan pendidikan. Surat rekomendasi dapat digunakan sebagai dokumen pendukung penanganan yang tepat.',
       document: 'surat-rekomendasi-aldi-santoso.pdf'
@@ -749,7 +749,7 @@
       id: '2',
       title: 'Dwina Sarah Diva',
       code: 'KP-2026-002',
-      status: 'Hasil Belum Valid',
+      status: 'Perlu Diulang',
       summary: 'Data awal menunjukkan kebutuhan pemantauan intensif sebelum rekomendasi akhir dapat diberikan.',
       details: 'Disarankan melakukan pengamatan tambahan dan konsultasi psikologi untuk memastikan langkah pencegahan yang sesuai.',
       document: 'surat-rekomendasi-dwina-sarah-diva.pdf'
@@ -758,7 +758,7 @@
       id: '3',
       title: 'Najwa Alya',
       code: '	KP-2026-003',
-      status: 'Negatif',
+      status: 'Aman',
       summary: 'Hasil skrining berada dalam rentang aman, tetapi disarankan tetap mempertahankan pola hidup sehat.',
       details: 'Rekomendasi meliputi tindak lanjut edukasi dan pencegahan untuk mempertahankan kondisi sehat.',
       document: 'surat-rekomendasi-najwa-alya.pdf'
@@ -772,9 +772,9 @@
 
   function getStatusClass(status) {
     const normalized = status?.toLowerCase() ?? '';
-    if (normalized.includes('positif')) return 'status-positive';
-    if (normalized.includes('negatif')) return 'status-negative';
-    if (normalized.includes('belum valid') || normalized.includes('valid')) return 'status-warning';
+    if (normalized.includes('perlu perhatian')) return 'status-attention';
+    if (normalized.includes('aman')) return 'status-safe';
+    if (normalized.includes('perlu diulang')) return 'status-repeat';
     return '';
   }
 
